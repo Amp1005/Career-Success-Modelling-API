@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
 from app.routers import predict
 
 app = FastAPI(
@@ -28,11 +31,28 @@ app.add_middleware(
 
 app.include_router(predict.router, prefix="/api/v1", tags=["Placement Risk"])
 
+# Serve static files if the directory exists
+static_path = Path(__file__).parent.parent / "static"
+if static_path.exists():
+    app.mount("/static", StaticFiles(directory=str(static_path)), name="static")
+
 
 @app.get("/", tags=["Status"])
 def root():
-    return {"message": "Placement Risk Modeling API v2 is running."}
+    return {"message": "Placement Risk Modeling API v2 is running. Visit /home for the web UI."}
 
 @app.get("/health", tags=["Status"])
 def health():
     return {"status": "ok"}
+
+@app.get("/home", tags=["UI"])
+def home():
+    """Serve the prediction form"""
+    template_path = Path(__file__).parent.parent / "templates" / "home.html"
+    return FileResponse(str(template_path))
+
+@app.get("/result", tags=["UI"])
+def result():
+    """Serve the results page"""
+    template_path = Path(__file__).parent.parent / "templates" / "result.html"
+    return FileResponse(str(template_path))

@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Success Modeling - AI-Powered Placement Predictor</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Poppins",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0f0c29 0%,
+          #302b63 50%,
+          #24243e 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 20px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            circle at 20% 50%,
+            rgba(76, 175, 255, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(156, 39, 176, 0.08) 0%,
+            transparent 50%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.25),
+          0 0 1px rgba(255, 255, 255, 0.3) inset;
+        max-width: 1000px;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .header {
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        background-size: 300% 300%;
+        animation: gradientShift 15s ease infinite;
+        color: white;
+        padding: 55px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .header::after {
+        content: "";
+        position: absolute;
+        bottom: -50%;
+        left: -10%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(30px) scale(1.1);
+        }
+      }
+
+      .header-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .header h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 3em;
+        margin-bottom: 12px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        line-height: 1.2;
+      }
+
+      .header p {
+        font-size: 1.15em;
+        opacity: 0.95;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+      }
+
+      .form-container {
+        padding: 45px 40px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.5),
+          rgba(250, 250, 250, 1)
+        );
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 28px;
+      }
+
+      .form-section {
+        grid-column: 1 / -1;
+        animation: slideInUp 0.6s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-title {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.3em;
+        color: #1a1a2e;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid;
+        border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        color: #2d2d44;
+        font-weight: 600;
+        font-size: 0.95em;
+        letter-spacing: 0.2px;
+      }
+
+      .label-help {
+        display: block;
+        font-size: 0.8em;
+        color: #9ca3af;
+        font-weight: 400;
+        margin-top: 4px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1em;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: "Inter", sans-serif;
+        background: white;
+        color: #1a1a2e;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+        background: #f8f9ff;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .button-group {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        margin-top: 50px;
+      }
+
+      button {
+        padding: 16px 48px;
+        font-size: 1.05em;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        min-width: 200px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-submit::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .btn-submit:hover::before {
+        left: 100%;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(102, 126, 234, 0.35);
+      }
+
+      .btn-submit:active {
+        transform: translateY(-1px);
+      }
+
+      .btn-reset {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: #1a1a2e;
+        border: 1px solid #e0e7ff;
+      }
+
+      .btn-reset:hover {
+        background: linear-gradient(135deg, #e8ecf1 0%, #b8ccd9 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 40px;
+        color: #667eea;
+        grid-column: 1 / -1;
+      }
+
+      .loading.active {
+        display: block;
+      }
+
+      .spinner {
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid;
+        border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading p {
+        font-weight: 500;
+        margin-top: 15px;
+        letter-spacing: 0.5px;
+      }
+
+      @media (max-width: 1024px) {
+        .container {
+          max-width: 95%;
+          margin: 0 auto;
+        }
+
+        .header {
+          padding: 50px 30px;
+        }
+
+        .header h1 {
+          font-size: 2.5em;
+        }
+
+        .form-container {
+          padding: 40px 30px;
+        }
+
+        .form-grid {
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 20px 12px;
+        }
+
+        .container {
+          border-radius: 16px;
+        }
+
+        .header {
+          padding: 40px 24px;
+        }
+
+        .header h1 {
+          font-size: 1.9em;
+          margin-bottom: 12px;
+        }
+
+        .header p {
+          font-size: 1em;
+        }
+
+        .form-container {
+          padding: 30px 20px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .form-section {
+          margin-bottom: 10px;
+        }
+
+        .section-title {
+          font-size: 1.15em;
+          margin-bottom: 16px;
+          padding-bottom: 10px;
+        }
+
+        label {
+          font-size: 0.9em;
+          margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+          padding: 12px 14px;
+          font-size: 16px;
+        }
+
+        .button-group {
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 30px;
+        }
+
+        button {
+          min-width: 100%;
+          padding: 14px 20px;
+          font-size: 0.95em;
+          letter-spacing: 0.8px;
+        }
+
+        .loading {
+          padding: 30px 20px;
+        }
+
+        .spinner {
+          width: 40px;
+          height: 40px;
+          border: 4px solid #f3f3f3;
+          border-top: 4px solid;
+        }
+
+        .loading p {
+          font-size: 0.95em;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 15px 10px;
+        }
+
+        .container {
+          border-radius: 12px;
+        }
+
+        .header {
+          padding: 30px 18px;
+        }
+
+        .header h1 {
+          font-size: 1.5em;
+          margin-bottom: 8px;
+        }
+
+        .header p {
+          font-size: 0.9em;
+          opacity: 0.9;
+        }
+
+        .form-container {
+          padding: 20px 15px;
+        }
+
+        .form-grid {
+          gap: 12px;
+        }
+
+        .form-row {
+          gap: 10px;
+        }
+
+        .section-title {
+          font-size: 1em;
+          margin-bottom: 12px;
+          padding-bottom: 8px;
+        }
+
+        label {
+          font-size: 0.85em;
+          margin-bottom: 6px;
+        }
+
+        .label-help {
+          font-size: 0.75em;
+          margin-top: 2px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+          padding: 11px 12px;
+          font-size: 16px;
+          border-radius: 8px;
+        }
+
+        .button-group {
+          margin-top: 20px;
+          gap: 10px;
+        }
+
+        button {
+          padding: 12px 16px;
+          font-size: 0.9em;
+          letter-spacing: 0.5px;
+          min-width: 100%;
+        }
+
+        .btn-submit,
+        .btn-reset {
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-submit:hover,
+        .btn-reset:hover {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+          transform: translateY(-2px);
+        }
+
+        .loading {
+          padding: 20px 15px;
+        }
+
+        .spinner {
+          width: 35px;
+          height: 35px;
+          border: 3px solid #f3f3f3;
+          border-top: 3px solid;
+        }
+
+        .loading p {
+          font-size: 0.9em;
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-content">
+          <h1>Career Success Modeling</h1>
+          <p>AI-Powered Placement Risk & Career Outcome Prediction</p>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <form id="predictionForm">
+          <div class="form-grid">
+            <!-- Academic Information -->
+            <div class="form-section">
+              <h3 class="section-title">Academic Foundation</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="course_type">
+                    Course Type
+                    <span class="label-help">Your program stream</span>
+                  </label>
+                  <select id="course_type" name="course_type" required>
+                    <option value="">-- Select course --</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="MBA">MBA</option>
+                    <option value="Nursing">Nursing</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Science">Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="institute_tier">
+                    Institute Tier
+                    <span class="label-help">Your college ranking</span>
+                  </label>
+                  <select id="institute_tier" name="institute_tier" required>
+                    <option value="">-- Select tier --</option>
+                    <option value="Tier1">Tier 1 (Top-Ranked)</option>
+                    <option value="Tier2">Tier 2 (Mid-Tier)</option>
+                    <option value="Tier3">Tier 3 (Emerging)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cgpa">
+                    CGPA
+                    <span class="label-help">0.0 - 10.0 scale</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="cgpa"
+                    name="cgpa"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    required
+                    placeholder="7.8"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="academic_consistency">
+                    Academic Consistency
+                    <span class="label-help">Performance steadiness (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="academic_consistency"
+                    name="academic_consistency"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.75"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Experience & Skills -->
+            <div class="form-section">
+              <h3 class="section-title">Experience & Expertise</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="internship_months">
+                    Internship Duration (months)
+                    <span class="label-help">Total industrial exposure</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="internship_months"
+                    name="internship_months"
+                    min="0"
+                    step="0.5"
+                    required
+                    placeholder="6"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="internship_employer_type">
+                    Internship Quality
+                    <span class="label-help">0=None, 1=Startup, 2=MNC</span>
+                  </label>
+                  <select
+                    id="internship_employer_type"
+                    name="internship_employer_type"
+                    required
+                  >
+                    <option value="">-- Select --</option>
+                    <option value="0">None</option>
+                    <option value="1">Startup</option>
+                    <option value="2">MNC</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="skill_certifications">
+                  Professional Certifications
+                  <span class="label-help"
+                    >Number of relevant certifications</span
+                  >
+                </label>
+                <input
+                  type="number"
+                  id="skill_certifications"
+                  name="skill_certifications"
+                  min="0"
+                  required
+                  placeholder="3"
+                />
+              </div>
+            </div>
+
+            <!-- Institute Metrics -->
+            <div class="form-section">
+              <h3 class="section-title">Institute Placement Metrics</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="historic_placement_rate_3m">
+                    3-Month Placement %
+                    <span class="label-help">Institute average (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="historic_placement_rate_3m"
+                    name="historic_placement_rate_3m"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.55"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="historic_placement_rate_6m">
+                    6-Month Placement %
+                    <span class="label-help">Institute average (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="historic_placement_rate_6m"
+                    name="historic_placement_rate_6m"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.80"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="historic_placement_rate_12m">
+                    12-Month Placement %
+                    <span class="label-help">Institute average (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="historic_placement_rate_12m"
+                    name="historic_placement_rate_12m"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.92"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="historic_avg_salary">
+                    Average Salary (INR)
+                    <span class="label-help">Typical graduate package</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="historic_avg_salary"
+                    name="historic_avg_salary"
+                    min="0"
+                    step="10000"
+                    required
+                    placeholder="600000"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="placement_cell_activity">
+                    Placement Cell Activity
+                    <span class="label-help">Activity level (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="placement_cell_activity"
+                    name="placement_cell_activity"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.7"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="recruiter_participation">
+                    Recruiter Participation
+                    <span class="label-help">Engagement level (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="recruiter_participation"
+                    name="recruiter_participation"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.6"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Market & Economic Factors -->
+            <div class="form-section">
+              <h3 class="section-title">Market Intelligence</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="field_job_demand_score">
+                    Field Job Demand
+                    <span class="label-help">Sector demand (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="field_job_demand_score"
+                    name="field_job_demand_score"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.75"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="region_job_density">
+                    Regional Job Density
+                    <span class="label-help">Opportunities index (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="region_job_density"
+                    name="region_job_density"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.6"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sector_hiring_trend">
+                    Sector Hiring Trend
+                    <span class="label-help"
+                      >-1 (negative) to 1 (positive)</span
+                    >
+                  </label>
+                  <input
+                    type="number"
+                    id="sector_hiring_trend"
+                    name="sector_hiring_trend"
+                    min="-1"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.4"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="macro_economic_score">
+                    Economic Health Index
+                    <span class="label-help">Overall conditions (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="macro_economic_score"
+                    name="macro_economic_score"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    required
+                    placeholder="0.65"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Job Search Activity (Optional) -->
+            <div class="form-section">
+              <h3 class="section-title">Job Search Dynamics (Optional)</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="job_portal_activity">
+                    Portal Activity Level
+                    <span class="label-help">Platform engagement (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="job_portal_activity"
+                    name="job_portal_activity"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    placeholder="0.5"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="interview_pipeline_progress">
+                    Interview Progress
+                    <span class="label-help">Pipeline stage (0-1)</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="interview_pipeline_progress"
+                    name="interview_pipeline_progress"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    placeholder="0.3"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="resume_updated_recently">
+                  Resume Status
+                  <span class="label-help">1=Updated, 0=Not Updated</span>
+                </label>
+                <select
+                  id="resume_updated_recently"
+                  name="resume_updated_recently"
+                >
+                  <option value="">-- Select --</option>
+                  <option value="1">Recently Updated</option>
+                  <option value="0">Needs Update</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-section">
+              <div class="button-group">
+                <button type="submit" class="btn-submit">
+                  Analyze & Predict
+                </button>
+                <button type="reset" class="btn-reset">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing your profile with AI...</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("predictionForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          document.getElementById("loading").classList.add("active");
+
+          const formData = new FormData(this);
+          const data = {
+            course_type: formData.get("course_type"),
+            cgpa: parseFloat(formData.get("cgpa")),
+            academic_consistency: parseFloat(
+              formData.get("academic_consistency"),
+            ),
+            internship_months: parseFloat(formData.get("internship_months")),
+            internship_employer_type: parseInt(
+              formData.get("internship_employer_type"),
+            ),
+            skill_certifications: parseInt(
+              formData.get("skill_certifications"),
+            ),
+            institute_tier: formData.get("institute_tier"),
+            historic_placement_rate_3m: parseFloat(
+              formData.get("historic_placement_rate_3m"),
+            ),
+            historic_placement_rate_6m: parseFloat(
+              formData.get("historic_placement_rate_6m"),
+            ),
+            historic_placement_rate_12m: parseFloat(
+              formData.get("historic_placement_rate_12m"),
+            ),
+            historic_avg_salary: parseFloat(
+              formData.get("historic_avg_salary"),
+            ),
+            placement_cell_activity: parseFloat(
+              formData.get("placement_cell_activity"),
+            ),
+            recruiter_participation: parseFloat(
+              formData.get("recruiter_participation"),
+            ),
+            field_job_demand_score: parseFloat(
+              formData.get("field_job_demand_score"),
+            ),
+            region_job_density: parseFloat(formData.get("region_job_density")),
+            sector_hiring_trend: parseFloat(
+              formData.get("sector_hiring_trend"),
+            ),
+            macro_economic_score: parseFloat(
+              formData.get("macro_economic_score"),
+            ),
+          };
+
+          if (formData.get("job_portal_activity")) {
+            data.job_portal_activity = parseFloat(
+              formData.get("job_portal_activity"),
+            );
+          }
+          if (formData.get("interview_pipeline_progress")) {
+            data.interview_pipeline_progress = parseFloat(
+              formData.get("interview_pipeline_progress"),
+            );
+          }
+          if (formData.get("resume_updated_recently")) {
+            data.resume_updated_recently = parseInt(
+              formData.get("resume_updated_recently"),
+            );
+          }
+
+          try {
+            const response = await fetch("/api/v1/predict", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(data),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+              throw new Error(result.detail || `Error: ${response.statusText}`);
+            }
+
+            sessionStorage.setItem("predictionResult", JSON.stringify(result));
+            window.location.href = "/result";
+          } catch (error) {
+            document.getElementById("loading").classList.remove("active");
+            console.error("Full error:", error);
+            alert("Error: " + error.message);
+          }
+        });
+    </script>
+  </body>
+</html>

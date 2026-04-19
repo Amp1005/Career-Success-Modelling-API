@@ -37,12 +37,18 @@ def _run_prediction(profile: StudentInput) -> tuple:
     summary="Predict placement risk for a single student")
 def predict(student: StudentInput):
     try:
+        print(f"[DEBUG] Received prediction request for student profile")
         base, _, _ = _run_prediction(student)
+        print(f"[DEBUG] Prediction successful: Risk={base.risk_score}")
         return base
     except RuntimeError as e:
-        raise HTTPException(status_code=503, detail=str(e))
+        print(f"[ERROR] Runtime error: {str(e)}")
+        raise HTTPException(status_code=503, detail=f"Model error: {str(e)}")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Prediction failed: {e}")
+        print(f"[ERROR] Prediction failed: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
 
 
 # 2. Single Lender Predict (with loan context)
